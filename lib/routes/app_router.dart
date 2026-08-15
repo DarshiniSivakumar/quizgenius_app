@@ -11,6 +11,7 @@ import '../screens/subject/upload_material_screen.dart';
 import '../screens/subject/gate_topic_wise_screen.dart';
 import '../screens/subject/topic_detail_screen.dart';
 import '../screens/quiz/quiz_screen.dart';
+import '../screens/quiz/result_screen.dart';
 import '../screens/common/coming_soon_screen.dart';
 
 /// Configures routing for QuizGenius AI with authentication guards.
@@ -184,9 +185,26 @@ class AppRouter {
         pageBuilder: (context, state) {
           final subject = state.uri.queryParameters['subject'] ?? 'Unknown';
           final topic = state.uri.queryParameters['topic'] ?? 'Unknown';
+          final materialId = state.uri.queryParameters['materialId'];
           return MaterialPage(
             key: state.pageKey,
-            child: QuizScreen(subject: subject, topic: topic),
+            child: QuizScreen(
+              subject: subject,
+              topic: topic,
+              materialId: materialId,
+            ),
+          );
+        },
+      ),
+      GoRoute(
+        path: '/quiz-result',
+        name: 'quiz-result',
+        pageBuilder: (context, state) {
+          final subject = state.uri.queryParameters['subject'] ?? 'Unknown';
+          final topic = state.uri.queryParameters['topic'] ?? 'Unknown';
+          return MaterialPage(
+            key: state.pageKey,
+            child: ResultScreen(subject: subject, topic: topic),
           );
         },
       ),
